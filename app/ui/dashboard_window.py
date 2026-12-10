@@ -9,6 +9,7 @@ from app.services.dashboard_service import get_dashboard_stats
 from app.ui.department_window import DepartmentWindow
 from app.ui.faculty_window import FacultyWindow
 from app.ui.subject_window import SubjectWindow
+from app.ui.class_section_window import ClassSectionWindow
 
 
 class DashboardWindow(QWidget):
@@ -113,6 +114,9 @@ class DashboardWindow(QWidget):
         self.subject_window = SubjectWindow()
         self.page_stack.addWidget(self.subject_window)
 
+        self.class_section_page = ClassSectionWindow()
+        self.page_stack.addWidget(self.class_section_page)
+
         main_layout.addWidget(self.page_stack)
 
         header = QFrame()
@@ -207,6 +211,11 @@ class DashboardWindow(QWidget):
 
         elif page_name == "Subjects":
             self.page_stack.setCurrentWidget(self.subject_window)
+
+        elif page_name == "Class Sections":
+            self.page_stack.setCurrentWidget(
+                self.class_section_page
+            )
 
         else:
             self.page_stack.setCurrentIndex(0)
